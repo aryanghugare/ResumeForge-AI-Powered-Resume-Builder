@@ -7,7 +7,7 @@ import CallToAction from '../components/Home/CallToAction'
 import Footer from '../components/Home/Footer'
 function Home() {
   return (
-    <div>
+    <div className="overflow-x-hidden">
       <Banner />
       <Hero />
       <Features />

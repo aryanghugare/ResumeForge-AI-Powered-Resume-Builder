@@ -1,11 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import logo from '../../assets/logo.svg';
-import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 
 const Hero = () => {
-const dispatch = useDispatch() ;
 const {user} = useSelector(state => state.auth) ;
     const [menuOpen, setMenuOpen] = React.useState(false);
 
@@ -19,11 +17,11 @@ const {user} = useSelector(state => state.auth) ;
 
     return (
         <>
-            <div className="min-h-screen pb-20">
+            <div className="min-h-screen pb-16 sm:pb-20">
                 {/* Navbar */}
-                <nav className="z-50 flex items-center justify-between w-full py-4 px-6 md:px-16 lg:px-24 xl:px-40 text-sm">
+                <nav className="z-50 flex items-center justify-between w-full py-4 px-4 sm:px-6 md:px-16 lg:px-24 xl:px-40 text-sm">
                     <Link to="/">
-                        <img src={logo} alt="Logo" className="h-11 w-auto" />
+                        <img src={logo} alt="Logo" className="h-9 sm:h-11 w-auto" />
                     </Link>
 
                     <div className="hidden md:flex items-center gap-8 transition duration-500 text-slate-800">
@@ -70,43 +68,48 @@ const {user} = useSelector(state => state.auth) ;
                 </div>
 
                 {/* Hero Section */}
-                <div className="relative flex flex-col items-center justify-center text-sm px-4 md:px-16 lg:px-24 xl:px-40 text-black">
-                    <div className="absolute top-28 xl:top-10 -z-10 left-1/4 size-72 sm:size-96 xl:size-120 2xl:size-132 bg-green-300 blur-[100px] opacity-30"></div>
+                <div className="relative flex flex-col items-center justify-center overflow-hidden text-sm px-4 sm:px-6 md:px-16 lg:px-24 xl:px-40 text-black pt-8 sm:pt-10 md:pt-0">
+                    <div className="absolute top-24 sm:top-28 xl:top-10 -z-10 left-1/2 -translate-x-1/2 size-64 sm:size-96 xl:size-120 2xl:size-132 bg-green-300 blur-[100px] opacity-30"></div>
 
                     {/* Avatars + Stars */}
-                    <div className="flex items-center mt-24">
-                        <div className="flex -space-x-3 pr-3">
-                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200" alt="user3" className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[1]" />
-                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200" alt="user1" className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-2" />
-                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200" alt="user2" className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[3]" />
-                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200" alt="user3" className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[4]" />
-                            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="user5" className="size-8 rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[5]" />
+                    <div className="mt-20 sm:mt-24 flex flex-col items-center gap-3 sm:flex-row sm:items-center">
+                        <div className="flex -space-x-2 sm:-space-x-3 pr-0 sm:pr-3">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200" alt="user3" className="size-7 sm:size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[1]" />
+                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200" alt="user1" className="size-7 sm:size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-2" />
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200" alt="user2" className="size-7 sm:size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[3]" />
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200" alt="user3" className="size-7 sm:size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[4]" />
+                            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="user5" className="size-7 sm:size-8 rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[5]" />
                         </div>
 
-                        <div>
-                            <div className="flex ">
+                        <div className="text-center sm:text-left">
+                            <div className="flex justify-center sm:justify-start">
                                 {Array(5).fill(0).map((_, i) => (
                                     <svg key={i} xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-star text-transparent fill-green-600" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
                                 ))}
                             </div>
-                            <p className="text-sm text-gray-700">
+                            <p className="text-xs sm:text-sm text-gray-700">
                                 Used by 10,000+ users
                             </p>
                         </div>
                     </div>
 
                     {/* Headline + CTA */}
-                    <h1 className="text-5xl md:text-6xl font-semibold max-w-5xl text-center mt-4 md:leading-[70px]">
-                       Land your dream jobs with Ai powered Resumes <br></br> <br></br> <span className=" bg-gradient-to-r from-green-700 to-green-600 bg-clip-text text-transparent text-nowrap">Resume Forge AI</span> 
+                    <h1 className="mt-6 max-w-5xl text-center text-4xl sm:text-5xl md:text-6xl font-semibold leading-tight tracking-tight text-slate-950">
+                       Land your dream jobs with AI powered resumes
+                       <span className="mt-3 block bg-gradient-to-r from-green-700 to-green-500 bg-clip-text text-transparent text-4xl sm:text-5xl md:text-6xl">
+                         Resume Forge AI
+                       </span>
                     </h1>
 
-                    <p className="max-w-md text-center text-base my-7">Create, edit and download professional resumes with Ai powered assistance.</p>
+                    <p className="mt-6 max-w-md text-center text-sm sm:text-base leading-6 text-slate-700">
+                      Create, edit and download professional resumes with AI powered assistance.
+                    </p>
 
                     {/* CTA Buttons */}
-                    <div className="flex items-center gap-4 ">
+                    <div className="mt-8 flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:w-auto sm:flex-row sm:items-center sm:gap-4">
                         <Link
                             to='/app'
-                            className="bg-green-500 hover:bg-green-600 text-white rounded-full px-9 h-12 m-1 ring-offset-2 ring-1 ring-green-400 flex items-center transition-colors"
+                            className="flex h-12 w-full items-center justify-center rounded-full bg-green-500 px-8 text-white ring-1 ring-green-400 ring-offset-2 transition-colors hover:bg-green-600 sm:w-auto"
                         >
                             Get started
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-right ml-1 size-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
@@ -117,9 +120,9 @@ const {user} = useSelector(state => state.auth) ;
                         </button> */}
                     </div>
 
-                    <p className="py-6 text-slate-600 mt-14">Trusting by leading brands, including</p>
+                    <p className="mt-12 py-4 text-center text-sm text-slate-600">Trusted by leading brands, including</p>
 
-                    <div className="flex flex-wrap justify-between max-sm:justify-center gap-6 max-w-3xl w-full mx-auto py-4" id="logo-container">
+                    <div className="flex flex-wrap justify-center gap-4 sm:gap-6 max-w-3xl w-full mx-auto py-4 px-2" id="logo-container">
                         {companiesLogo.map((company, index) => (
                             <React.Fragment key={index}>
                                 {company.logo}

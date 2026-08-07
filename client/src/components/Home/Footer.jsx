@@ -6,9 +6,9 @@ import { Github, Linkedin, Instagram } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="mt-40 bg-gradient-to-b from-green-50 via-white to-green-100 text-slate-900 py-12 md:py-16 px-4 sm:px-6 md:px-8 lg:px-20">
+    <footer className="mt-24 sm:mt-40 bg-gradient-to-b from-green-50 via-white to-green-100 text-slate-900 py-12 md:py-16 px-4 sm:px-6 md:px-8 lg:px-20">
       
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-6 gap-8 md:gap-16">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-6 gap-10 md:gap-16">
 
         <div className="lg:col-span-3 space-y-6">
           
@@ -26,7 +26,7 @@ const Footer = () => {
               placeholder="example@email.com"
               className="bg-white text-slate-700 border border-slate-200 px-3 py-3 rounded-md w-full sm:flex-1 sm:max-w-xs placeholder:text-sm focus:outline-none focus:ring-2 focus:ring-green-300"
             />
-            <button className="bg-green-600 text-white px-5 py-3 rounded-md border border-green-700/20 text-sm hover:bg-green-700 transition-colors">
+            <button className="bg-green-600 text-white px-5 py-3 rounded-md border border-green-700/20 text-sm hover:bg-green-700 transition-colors w-full sm:w-auto">
               Subscribe
             </button>
           </div>
